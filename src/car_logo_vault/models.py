@@ -56,7 +56,10 @@ class Paths:
             directory.mkdir(parents=True, exist_ok=True)
 
 
-DEFAULT_USER_AGENT = "CarLogoVault/0.1 (+https://github.com/SummerRainC1030/CarLogoVault)"
+DEFAULT_USER_AGENT = (
+    "CarLogoVault/0.1 (+https://github.com/SummerRainC1030/CarLogoVault; "
+    "mailto:summerrainc1030@gmail.com)"
+)
 
 
 def default_user_agent() -> str:

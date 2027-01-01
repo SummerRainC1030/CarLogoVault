@@ -108,7 +108,7 @@ exclude_patterns: [avatar, placeholder, es8, et7, nio-power]
 
 ### 自行部署与合规 User-Agent
 
-默认请求头为 `CarLogoVault/0.1 (+https://github.com/SummerRainC1030/CarLogoVault)`，由 `default_user_agent()` 统一提供，所有站点 YAML 均可省略 `user_agent` 字段。对外抓取前建议设置可联系邮箱或自有仓库地址：
+默认请求头为 `CarLogoVault/0.1 (+https://github.com/SummerRainC1030/CarLogoVault; mailto:summerrainc1030@gmail.com)`，由 `default_user_agent()` 统一提供，所有站点 YAML 均可省略 `user_agent` 字段。若自行部署到别的仓库或用其他邮箱，可通过环境变量覆盖：
 
 ```bash
 export CAR_LOGO_VAULT_USER_AGENT="CarLogoVault/0.1 (+https://github.com/<your-name>/CarLogoVault; mailto:you@example.com)"
