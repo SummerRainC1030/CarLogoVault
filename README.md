@@ -118,6 +118,14 @@ export CAR_LOGO_VAULT_USER_AGENT="CarLogoVault/0.1 (+https://github.com/<your-na
 
 运行时数据（数据库与图片）均不随仓库分发：首次运行执行 `car-logo-vault init`，再按需 `car-logo-vault crawl <slug>`；`data/brand_directory.json` 是随仓库提供的汽车品牌种子目录，联网解析出的新品牌会增量写入本地副本。
 
+## 维护与更新
+
+- **本地数据不在仓库中**：`data/` 下的数据库、已确认图片、候选与缓存全部由 `.gitignore` 排除。升级或重装前先备份 `data/`（含 `data/brand_directory.json`），SQLite 处于 WAL 模式时建议先停服务再整目录复制。
+- **升级步骤**：`git pull` → `pip install -e .` → `car-logo-vault init`（自动执行 schema 迁移）→ `car-logo-vault serve`。
+- **新增/调整站点**：只改 `config/sites/<slug>.yaml`，随后 `car-logo-vault crawl <slug>`；`data/brand_directory.json` 可只保留随仓库发布的种子条目，联网解析出的新品牌会自动增量写入本地副本。
+- **改动后回归**：`pytest -q`；GitHub Actions 会在每次 push / PR 上以 Python 3.11、3.12 自动执行同一套测试。
+- **版本**：`pyproject.toml` 的 `version` 与 git tag（如 `v0.1.0`）保持同步；发布新版本前更新版本号、打 tag 并推送。
+
 ## 路线
 
 - **P1（当前）**：数据库、合规门控、品牌 Logo 门控、通用抽取、A–Z 检索库首页、联网官网定位与自动入库可撤回、审核墙、变更检测、试点站点
