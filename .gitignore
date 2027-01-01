@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime data: metadata DB and downloaded logo files stay local
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite3
+data/assets/
+data/candidates/
+data/cache/
+
+.env
+.DS_Store
+.vscode/
+.idea/

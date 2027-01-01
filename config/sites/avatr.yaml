@@ -1,0 +1,22 @@
+slug: avatr
+name: 阿维塔
+name_en: AVATR
+industry: automotive
+parent_slug: changan
+homepage: https://www.avatr.com/
+allowed_domains:
+- avatr.com
+crawl_delay: 2.0
+max_pages: 4
+seed_urls:
+- url: https://www.avatr.com/
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 阿维塔
+- avatr
+exclude_patterns:
+- logo-power
+- logo-care
+- avatar
+- placeholder

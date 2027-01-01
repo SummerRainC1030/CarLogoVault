@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}合规审计{% endblock %}
+{% block content %}
+<h1>合规审计日志</h1>
+<p class="sub">每次 robots.txt 检查、域名白名单判定、限速放行与 HTTP 请求均留痕；被拦截的请求不会发出。</p>
+<div class="panel" style="overflow-x:auto">
+<table>
+<thead><tr><th>时间</th><th>站点</th><th>判定</th><th>状态</th><th>robots</th><th>URL</th><th>说明</th></tr></thead>
+<tbody>
+{% for e in entries %}
+<tr>
+  <td class="meta">{{ e.requested_at }}</td>
+  <td>{{ e.site_slug or '-' }}</td>
+  <td><span class="chip {{ 'danger' if e.decision.startswith('blocked') else ('ok' if e.decision in ['allowed','ok','not_modified'] else 'warn') }}">{{ e.decision }}</span></td>
+  <td>{{ e.status_code or '-' }}</td>
+  <td>{{ '允许' if e.robots_allowed==1 else ('拒绝' if e.robots_allowed==0 else '-') }}</td>
+  <td class="meta">{{ e.url }}</td>
+  <td class="meta">{{ e.reason or '' }}</td>
+</tr>
+{% else %}<tr><td colspan="7" class="empty">暂无审计记录</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

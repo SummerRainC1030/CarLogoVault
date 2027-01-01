@@ -1,0 +1,36 @@
+slug: mercedes-benz
+name: 奔驰
+name_en: Mercedes-Benz
+homepage: https://www.mercedes-benz.com.cn
+allowed_domains:
+- mercedes-benz.com.cn
+- mercedes-benz.com
+- group.mercedes-benz.com
+- media.mercedes-benz.com
+- mbusa.com
+crawl_delay: 2.0
+max_pages: 6
+seed_urls:
+- url: https://www.mercedes-benz.com/en/
+  kind: brand_assets
+  priority: 30
+- url: https://group.mercedes-benz.com/en/
+  kind: brand_assets
+  priority: 28
+- url: https://media.mercedes-benz.com/
+  kind: brand_assets
+  priority: 26
+- url: https://www.mbusa.com/
+  kind: brand_assets
+  priority: 24
+- url: https://www.mercedes-benz.com.cn
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 奔驰
+- mercedes-benz
+- mercedes
+- benz
+exclude_patterns:
+- avatar
+- placeholder

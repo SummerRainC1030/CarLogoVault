@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+{% from "_preview.html" import logo_preview %}
+{% from "_relationship.html" import relationship_note %}
+{% block body_class %}catalog-page{% endblock %}
+{% block title %}品牌检索库{% endblock %}
+{% block content %}
+<div class="vault-main">
+  <aside class="sidebar" aria-label="品牌字母列表">
+    <div class="sidebar-top">
+      <div class="sidebar-title-row">
+        <b>品牌索引</b>
+        <span class="sidebar-count" id="sidebar-count">{{ brands|length }}</span>
+      </div>
+      <div class="alpha-rail" id="alpha-rail" aria-label="字母快跳">
+        {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+          {% set present = groups | selectattr('letter', 'equalto', letter) | list %}
+          <a href="#letter-{{ letter }}" class="alpha-link{% if not present %} disabled{% endif %}" data-letter="{{ letter }}">{{ letter }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="brand-list">
+      {% for group in groups %}
+        <section class="side-group" id="letter-{{ group.letter }}" data-letter="{{ group.letter }}">
+          <div class="side-letter">{{ group.letter }} <small>{{ group.brands|length }}</small></div>
+          {% for b in group.brands %}
+            <button type="button" class="brand-row"
+                    data-slug="{{ b.slug }}"
+                    data-search="{{ (b.name ~ ' ' ~ b.name_en ~ ' ' ~ b.slug ~ ' ' ~ b.homepage)|lower }}"
+                    data-name="{{ b.name|lower }}" data-en="{{ b.name_en|lower }}">
+              <span class="row-thumb{% if b.thumb_light_invert %} tone-light-white{% endif %}{% if b.thumb_dark_invert %} tone-dark-black{% endif %}">
+                {% if b.cover_light %}<img class="thumb-for-light" src="/file/{{ b.cover_light.local_path }}" alt="">{% endif %}
+                {% if b.cover_dark %}<img class="thumb-for-dark" src="/file/{{ b.cover_dark.local_path }}" alt="">{% endif %}
+                {% if not b.cover_light and not b.cover_dark %}<span class="row-thumb-empty">—</span>{% endif %}
+              </span>
+              <span class="row-text">
+                <span class="row-name">{{ b.name }}{% if b.parent_slug %}<em class="row-sub">子品牌</em>{% endif %}</span>
+                <span class="row-en">{{ b.name_en }}</span>
+              </span>
+              <span class="row-count">{{ b.asset_count }}</span>
+            </button>
+          {% endfor %}
+        </section>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="workspace">
+    <div class="search-panel">
+      <div class="search-head">
+        <div>
+          <h1>官方车企品牌 Logo 检索库</h1>
+          <p class="sub">仅收录汽车品牌；左侧按字母选品牌，右侧检索未收录车企并自动定位官网、合规抓取入库。</p>
+        </div>
+        <div class="hero-stats">
+          <span><b>{{ brands|length }}</b> 个品牌</span>
+          <span><b>{{ stats.assets }}</b> 个已入库 Logo</span>
+          <span><b>{{ stats.audit_entries }}</b> 条合规留痕</span>
+        </div>
+      </div>
+      <form id="lookup-form" class="lookup">
+        <input id="lookup-input" type="text" autocomplete="off"
+               placeholder="输入汽车品牌名称（如 宝马 / BMW / 极氪）或官网 URL…"
+               value="{{ q }}">
+        <select id="lookup-region" name="region" title="官网定位地区">
+          <option value="auto">自动识别地区</option>
+          <option value="cn">中国大陆</option>
+          <option value="global">全球</option>
+          <option value="us">美国</option>
+          <option value="eu">欧洲</option>
+          <option value="jp">日本</option>
+          <option value="kr">韩国</option>
+        </select>
+        <button type="submit">检索并下载</button>
+        <button type="button" id="force-online" class="secondary" hidden>仍要联网检索</button>
+      </form>
+      <div id="lookup-status" class="job-status" hidden></div>
+    </div>
+
+    <div class="viewer" id="viewer">
+      {% for b in brands %}
+        <section class="brand-view" data-brand="{{ b.slug }}" hidden>
+          <div class="view-head">
+            <div>
+              <div class="view-title"><h2>{{ b.name }}</h2><span class="brand-en">{{ b.name_en }}</span></div>
+              {{ relationship_note({'parent_slug': b.parent_slug, 'parent_name': b.parent_name, 'note': b.relationship_note}) }}
+              <div class="view-links">
+                <a href="{{ b.homepage }}" target="_blank" rel="noopener">{{ b.homepage.replace('https://', '').replace('http://', '').rstrip('/') }}</a>
+                <span class="sep">·</span>
+                <span>{{ b.asset_count }} 个已入库 Logo</span>
+                {% if b.auto_count %}<span class="chip warn">自动入库 {{ b.auto_count }}</span>{% endif %}
+              </div>
+            </div>
+            <div class="actions">
+              <a class="link-btn" href="/brand/{{ b.slug }}">品牌详情页 →</a>
+              <form method="post" action="/sites/{{ b.slug }}/crawl">
+                <button type="submit" class="secondary">重新抓取</button>
+              </form>
+            </div>
+          </div>
+          <div class="view-grid">
+            {% for a in b.assets %}
+              <div class="item">
+                {{ logo_preview(a, b.name, link='/assets/' ~ a.id) }}
+                <div class="chips">
+                  <span class="chip">{{ a.format }}</span>
+                  {% if a.width and a.height %}<span class="chip">{{ a.width }}×{{ a.height }}</span>{% endif %}
+                  {% if a.color_scheme %}<span class="chip ok">{{ a.color_scheme }}</span>{% endif %}
+                  {% if a.variant_type %}<span class="chip">{{ a.variant_type }}</span>{% endif %}
+                  {% if a.auto_approved %}<span class="chip warn">自动入库</span>{% endif %}
+                </div>
+                <div class="meta"><b>来源：</b><a href="{{ a.source_url }}" target="_blank" rel="noopener">官方直链</a> · <code>{{ a.sha256[:12] }}…</code></div>
+                <div class="actions">
+                  <a href="/file/{{ a.local_path }}" download>下载文件</a>
+                  <a href="/assets/{{ a.id }}">详情与改标签 →</a>
+                  {% if a.auto_approved %}
+                    <form method="post" action="/assets/{{ a.id }}/withdraw">
+                      <button type="submit" class="secondary danger-outline">撤回</button>
+                    </form>
+                  {% endif %}
+                </div>
+              </div>
+            {% else %}
+              <div class="empty">该品牌暂无已入库 Logo，可点「重新抓取」。</div>
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+      <div id="viewer-empty" class="empty" hidden>
+        从左侧按字母选择一个品牌，查看其官方 Logo；或在上方输入库中未收录的品牌名称，联网检索并下载入库。
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="onboarding" class="onboard-mask" hidden>
+  <div class="onboard-card" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+    <button type="button" id="onboard-close" class="onboard-close" aria-label="关闭">×</button>
+    <h2 id="onboard-title">三步上手 CarLogoVault</h2>
+    <ol class="onboard-steps">
+      <li><span class="onboard-num">1</span><div><b>左边按字母选品牌</b><p>点 A–Z 快跳或从上往下点品牌，右下立即显示该品牌的官方 Logo；界面随浏览器深浅色自动匹配深/浅变体。</p></div></li>
+      <li><span class="onboard-num">2</span><div><b>右上检索未收录车企</b><p>输入中英文汽车品牌名或官网 URL，选地区（自动/中国大陆/全球等），后台校验汽车行业、多途径定位官网并合规抓取入库；非汽车品牌会被拒绝。</p></div></li>
+      <li><span class="onboard-num">3</span><div><b>右下核对、下载或撤回</b><p>可切「双底对比」、下载原文件；自动入库的资产支持一键撤回，也可进品牌详情页管理。</p></div></li>
+    </ol>
+    <div class="onboard-foot"><button type="button" id="onboard-ok">开始使用</button></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const form = document.getElementById('lookup-form');
+  const input = document.getElementById('lookup-input');
+  const status = document.getElementById('lookup-status');
+  const forceBtn = document.getElementById('force-online');
+  const regionSel = document.getElementById('lookup-region');
+  const rows = Array.from(document.querySelectorAll('.brand-row'));
+  const sideGroups = Array.from(document.querySelectorAll('.side-group'));
+  const views = Array.from(document.querySelectorAll('.brand-view'));
+  const alphaLinks = Array.from(document.querySelectorAll('.alpha-link'));
+  const viewerEmpty = document.getElementById('viewer-empty');
+  const sidebarScroll = document.getElementById('brand-list');
+  const sidebarCount = document.getElementById('sidebar-count');
+
+  const initial = '{{ initial_slug or "" }}';
+  let selected = initial;
+
+  function setStatus(text, kind) {
+    status.hidden = false;
+    status.className = 'job-status ' + (kind || '');
+    status.textContent = text;
+  }
+
+  function selectBrand(slug) {
+    selected = slug || '';
+    let found = false;
+    for (const v of views) {
+      const hit = v.dataset.brand === selected;
+      v.hidden = !hit;
+      if (hit) found = true;
+    }
+    viewerEmpty.hidden = found;
+    for (const r of rows) r.classList.toggle('active', r.dataset.slug === selected);
+  }
+
+  function visibleRows() {
+    return rows.filter(r => !r.hidden);
+  }
+
+  function filterLocal() {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const g of sideGroups) {
+      let n = 0;
+      for (const r of g.querySelectorAll('.brand-row')) {
+        const hit = !q || r.dataset.search.includes(q);
+        r.hidden = !hit;
+        if (hit) n++;
+      }
+      g.hidden = n === 0;
+      visible += n;
+    }
+    for (const a of alphaLinks) {
+      const g = document.getElementById('letter-' + a.dataset.letter);
+      a.classList.toggle('disabled', !g || g.hidden);
+    }
+    sidebarCount.textContent = visible;
+    const vis = visibleRows();
+    if (vis.length) {
+      if (!vis.some(r => r.dataset.slug === selected)) selectBrand(vis[0].dataset.slug);
+    } else {
+      selectBrand('');
+    }
+    return vis;
+  }
+
+  input.addEventListener('input', function () {
+    forceBtn.hidden = true;
+    status.hidden = true;
+    filterLocal();
+  });
+  filterLocal();
+  selectBrand(initial || selected);
+
+  for (const a of alphaLinks) {
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('disabled')) { e.preventDefault(); return; }
+      e.preventDefault();
+      const g = document.getElementById('letter-' + a.dataset.letter);
+      if (g) g.scrollIntoView({ block: 'start' });
+      alphaLinks.forEach(x => x.classList.remove('current'));
+      a.classList.add('current');
+    });
+  }
+
+  sidebarScroll.addEventListener('scroll', function () {
+    let current = '';
+    for (const g of sideGroups) {
+      if (g.hidden) continue;
+      if (g.offsetTop - sidebarScroll.scrollTop <= 40) current = g.dataset.letter;
+    }
+    alphaLinks.forEach(x => x.classList.toggle('current', x.dataset.letter === current));
+  }, { passive: true });
+
+  for (const r of rows) {
+    r.addEventListener('click', function () {
+      selectBrand(r.dataset.slug);
+      forceBtn.hidden = true;
+      status.hidden = true;
+    });
+  }
+
+  function poll(jobId) {
+    fetch('/api/jobs/' + encodeURIComponent(jobId))
+      .then(r => r.json())
+      .then(j => {
+        if (j.status === 'done' || j.status === 'error') {
+          setStatus(j.message, j.status === 'error' ? 'error' : 'ok');
+          if (j.status === 'done') {
+            const slug = j.result && j.result.slug ? '&brand=' + encodeURIComponent(j.result.slug) : '';
+            setTimeout(() => { location.href = '/?q=' + encodeURIComponent(j.result.name) + slug; }, 900);
+          }
+          return;
+        }
+        setStatus(j.message, 'running');
+        setTimeout(() => poll(jobId), 1500);
+      })
+      .catch(() => setTimeout(() => poll(jobId), 2000));
+  }
+
+  function startOnline(q) {
+    forceBtn.hidden = true;
+    setStatus('正在检索官方站点…', 'running');
+    fetch('/brands/add', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: 'query=' + encodeURIComponent(q) + '&region=' + encodeURIComponent(regionSel ? regionSel.value : 'auto')
+    })
+      .then(r => { if (!r.ok) throw new Error('提交失败'); return r.json(); })
+      .then(d => poll(d.job_id))
+      .catch(err => setStatus(err.message, 'error'));
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    const low = q.toLowerCase();
+    const exact = rows.find(r => [r.dataset.name, r.dataset.en, r.dataset.slug].includes(low));
+    if (exact) {
+      selectBrand(exact.dataset.slug);
+      forceBtn.hidden = true;
+      setStatus('已定位到库内品牌：' + exact.querySelector('.row-name').textContent, 'ok');
+      return;
+    }
+    const vis = filterLocal();
+    if (vis.length) {
+      selectBrand(vis[0].dataset.slug);
+      forceBtn.hidden = false;
+      setStatus('库中匹配到 ' + vis.length + ' 个品牌，已显示首个；若需联网检索官网并补录，点「仍要联网检索」。', 'ok');
+      return;
+    }
+    startOnline(q);
+  });
+
+  forceBtn.addEventListener('click', function () {
+    const q = input.value.trim();
+    if (q) startOnline(q);
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}CarLogoVault{% endblock %} · 官方 Logo 资产库</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script>
+    (function(){var t=null;try{t=localStorage.getItem('lv-theme');}catch(e){}
+      document.documentElement.dataset.theme=t||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');})();
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="topbar">
+  <a class="brand" href="/">CarLogoVault</a>
+  <nav>
+    <a href="/">品牌检索库 <span class="badge">{{ stats.assets }}</span></a>
+    <a href="/review">审核墙 <span class="badge">{{ stats.pending_candidates }}</span></a>
+    <a href="/assets">全部资产</a>
+    <a href="/sites">站点</a>
+    <a href="/audit">审计</a>
+  </nav>
+  <span class="compliance">robots · 限速 · 白名单 · 留痕</span>
+  <div class="topbar-actions">
+    <a href="/" class="home-btn" title="返回品牌检索库主页">← 返回主页</a>
+    <button type="button" id="guide-toggle" class="theme-toggle">使用指引</button>
+    <button type="button" id="theme-toggle" class="theme-toggle">切换主题</button>
+  </div>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  CarLogoVault · 商标归属各权利人，本工具仅用于官方公开资产的归档与索引，不构成商业授权。
+</footer>
+{% block scripts %}{% endblock %}
+<script>
+(function(){
+  var btn = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  function stored(){ try { return localStorage.getItem('lv-theme'); } catch(e){ return null; } }
+  function store(v){ try { localStorage.setItem('lv-theme', v); } catch(e){} }
+  function sync(){
+    if (btn) btn.textContent = root.dataset.theme === 'dark' ? '浅色模式' : '深色模式';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    store(next);
+    sync();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', function(e){
+    if (!stored()) { root.dataset.theme = e.matches ? 'dark' : 'light'; sync(); }
+  });
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-preview-toggle]');
+    if (!btn) return;
+    var wrap = btn.closest('[data-preview-wrap]');
+    var pv = wrap && wrap.querySelector('.preview');
+    if (!pv) return;
+    var both = pv.classList.toggle('show-both');
+    btn.textContent = both ? '仅看适用底' : '双底对比';
+  });
+  var onboard = document.getElementById('onboarding');
+  function hideOnboard(){
+    if (onboard) onboard.hidden = true;
+    try { localStorage.setItem('lv-onboarded', '1'); } catch(e){}
+  }
+  if (onboard) {
+    var ok = document.getElementById('onboard-ok');
+    var close = document.getElementById('onboard-close');
+    if (ok) ok.addEventListener('click', hideOnboard);
+    if (close) close.addEventListener('click', hideOnboard);
+    onboard.addEventListener('click', function(e){ if (e.target === onboard) hideOnboard(); });
+    var seen = false;
+    try { seen = localStorage.getItem('lv-onboarded') === '1'; } catch(e){}
+    if (!seen || location.search.indexOf('guide=1') !== -1) onboard.hidden = false;
+  }
+  var guideBtn = document.getElementById('guide-toggle');
+  if (guideBtn) guideBtn.addEventListener('click', function(){
+    if (onboard) onboard.hidden = false;
+    else location.href = '/?guide=1';
+  });
+})();
+</script>
+</body>
+</html>

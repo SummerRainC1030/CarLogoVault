@@ -1,0 +1,422 @@
+[
+  {
+    "slug": "nio",
+    "name": "蔚来",
+    "name_en": "NIO",
+    "aliases": [
+      "nio",
+      "蔚来"
+    ],
+    "homepage": "https://www.nio.cn",
+    "allowed_domains": [
+      "nio.cn",
+      "nio.com",
+      "cdn-public.nio.com"
+    ]
+  },
+  {
+    "slug": "tesla",
+    "name": "特斯拉",
+    "name_en": "Tesla",
+    "aliases": [
+      "tesla",
+      "特斯拉"
+    ],
+    "homepage": "https://www.tesla.cn",
+    "allowed_domains": [
+      "tesla.cn",
+      "tesla.com",
+      "digitalassets.tesla.com"
+    ]
+  },
+  {
+    "slug": "xiaomi",
+    "name": "小米汽车",
+    "name_en": "Xiaomi EV",
+    "aliases": [
+      "xiaomi",
+      "小米",
+      "小米汽车",
+      "mi"
+    ],
+    "homepage": "https://www.xiaomiev.com",
+    "allowed_domains": [
+      "xiaomiev.com",
+      "s1.xiaomiev.com",
+      "xiaomiauto.com"
+    ]
+  },
+  {
+    "slug": "byd",
+    "name": "比亚迪",
+    "name_en": "BYD",
+    "aliases": [
+      "byd",
+      "比亚迪"
+    ],
+    "homepage": "https://www.byd.com",
+    "allowed_domains": [
+      "byd.com",
+      "bydglobal.com"
+    ]
+  },
+  {
+    "slug": "bmw",
+    "name": "宝马",
+    "name_en": "BMW",
+    "aliases": [
+      "bmw",
+      "宝马"
+    ],
+    "homepage": "https://www.bmw.com.cn",
+    "allowed_domains": [
+      "bmw.com.cn",
+      "bmwgroup.com",
+      "bmw.com"
+    ]
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "奔驰",
+    "name_en": "Mercedes-Benz",
+    "aliases": [
+      "mercedes",
+      "benz",
+      "奔驰"
+    ],
+    "homepage": "https://www.mercedes-benz.com.cn",
+    "allowed_domains": [
+      "mercedes-benz.com.cn",
+      "mercedes-benz.com",
+      "group.mercedes-benz.com",
+      "media.mercedes-benz.com",
+      "mbusa.com"
+    ]
+  },
+  {
+    "slug": "audi",
+    "name": "奥迪",
+    "name_en": "Audi",
+    "aliases": [
+      "audi",
+      "奥迪"
+    ],
+    "homepage": "https://www.audi.cn",
+    "allowed_domains": [
+      "audi.cn",
+      "audi.com"
+    ]
+  },
+  {
+    "slug": "porsche",
+    "name": "保时捷",
+    "name_en": "Porsche",
+    "aliases": [
+      "porsche",
+      "保时捷"
+    ],
+    "homepage": "https://www.porsche.com",
+    "allowed_domains": [
+      "porsche.com",
+      "porsche.cn"
+    ]
+  },
+  {
+    "slug": "toyota",
+    "name": "丰田",
+    "name_en": "Toyota",
+    "aliases": [
+      "toyota",
+      "丰田"
+    ],
+    "homepage": "https://www.toyota.com",
+    "allowed_domains": [
+      "toyota.com",
+      "toyota.com.cn",
+      "global.toyota"
+    ]
+  },
+  {
+    "slug": "volkswagen",
+    "name": "大众",
+    "name_en": "Volkswagen",
+    "aliases": [
+      "volkswagen",
+      "vw",
+      "大众"
+    ],
+    "homepage": "https://www.volkswagen.com.cn",
+    "allowed_domains": [
+      "volkswagen.com.cn",
+      "volkswagen.com",
+      "vw.com"
+    ]
+  },
+  {
+    "slug": "li-auto",
+    "name": "理想汽车",
+    "name_en": "Li Auto",
+    "aliases": [
+      "li auto",
+      "lixiang",
+      "理想",
+      "理想汽车"
+    ],
+    "homepage": "https://www.lixiang.com",
+    "allowed_domains": [
+      "lixiang.com",
+      "lixiang.cn"
+    ]
+  },
+  {
+    "slug": "xpeng",
+    "name": "小鹏汽车",
+    "name_en": "XPeng",
+    "aliases": [
+      "xpeng",
+      "小鹏",
+      "小鹏汽车"
+    ],
+    "homepage": "https://www.xiaopeng.com",
+    "allowed_domains": [
+      "xiaopeng.com",
+      "xpeng.com",
+      "xiaopeng.cn"
+    ]
+  },
+  {
+    "slug": "aito",
+    "name": "问界",
+    "name_en": "AITO",
+    "aliases": [
+      "aito",
+      "问界"
+    ],
+    "homepage": "https://www.aitoauto.com",
+    "allowed_domains": [
+      "aitoauto.com",
+      "seres.cn"
+    ]
+  },
+  {
+    "slug": "volvo",
+    "name": "沃尔沃",
+    "name_en": "Volvo",
+    "aliases": [
+      "volvo",
+      "沃尔沃"
+    ],
+    "homepage": "https://www.volvocars.com",
+    "allowed_domains": [
+      "volvocars.com",
+      "volvocars.com.cn",
+      "volvo.com"
+    ]
+  },
+  {
+    "slug": "ford",
+    "name": "福特",
+    "name_en": "Ford",
+    "aliases": [
+      "ford",
+      "福特"
+    ],
+    "homepage": "https://www.ford.com",
+    "allowed_domains": [
+      "ford.com",
+      "ford.com.cn"
+    ]
+  },
+  {
+    "slug": "honda",
+    "name": "本田",
+    "name_en": "Honda",
+    "aliases": [
+      "honda",
+      "本田"
+    ],
+    "homepage": "https://www.honda.com",
+    "allowed_domains": [
+      "honda.com",
+      "honda.com.cn",
+      "global.honda"
+    ]
+  },
+  {
+    "slug": "hyundai",
+    "name": "现代",
+    "name_en": "Hyundai",
+    "aliases": [
+      "hyundai",
+      "现代"
+    ],
+    "homepage": "https://www.hyundai.com",
+    "allowed_domains": [
+      "hyundai.com",
+      "hyundai.com.cn"
+    ]
+  },
+  {
+    "slug": "nissan",
+    "name": "日产",
+    "name_en": "Nissan",
+    "aliases": [
+      "nissan",
+      "日产"
+    ],
+    "homepage": "https://www.nissan-global.com",
+    "allowed_domains": [
+      "nissan-global.com",
+      "nissan.com",
+      "nissan.com.cn"
+    ]
+  },
+  {
+    "slug": "land-rover",
+    "name": "路虎",
+    "name_en": "Land Rover",
+    "aliases": [
+      "land rover",
+      "路虎"
+    ],
+    "homepage": "https://www.landrover.com",
+    "allowed_domains": [
+      "landrover.com",
+      "landrover.com.cn"
+    ]
+  },
+  {
+    "slug": "jaguar",
+    "name": "捷豹",
+    "name_en": "Jaguar",
+    "aliases": [
+      "jaguar",
+      "捷豹"
+    ],
+    "homepage": "https://www.jaguar.com",
+    "allowed_domains": [
+      "jaguar.com",
+      "jaguar.com.cn"
+    ]
+  },
+  {
+    "slug": "lexus",
+    "name": "雷克萨斯",
+    "name_en": "Lexus",
+    "aliases": [
+      "lexus",
+      "雷克萨斯"
+    ],
+    "homepage": "https://www.lexus.com",
+    "allowed_domains": [
+      "lexus.com",
+      "lexus.com.cn"
+    ]
+  },
+  {
+    "name": "Lucid",
+    "name_en": "Lucid Motors",
+    "slug": "lucid",
+    "homepage": "https://lucidmotors.com/",
+    "allowed_domains": [
+      "lucidmotors.com"
+    ],
+    "aliases": [
+      "Lucid"
+    ]
+  },
+  {
+    "name": "阿斯顿马丁",
+    "name_en": "Aston Martin Z",
+    "slug": "astonmartin",
+    "homepage": "https://www.astonmartin.com/",
+    "allowed_domains": [
+      "astonmartin.com"
+    ],
+    "aliases": [
+      "阿斯顿马丁"
+    ]
+  },
+  {
+    "name": "Polestar",
+    "name_en": "Polestar Engineered",
+    "slug": "polestar",
+    "homepage": "https://engineered.polestar.com/",
+    "allowed_domains": [
+      "polestar.com"
+    ],
+    "aliases": [
+      "Polestar"
+    ]
+  },
+  {
+    "name": "极氪",
+    "name_en": "Zeekrlife",
+    "slug": "zeekrlife",
+    "homepage": "https://www.zeekrlife.com/",
+    "allowed_domains": [
+      "zeekrlife.com"
+    ],
+    "aliases": [
+      "极氪"
+    ]
+  },
+  {
+    "name": "长安汽车",
+    "name_en": "CHANGAN",
+    "slug": "changan",
+    "homepage": "https://www.globalchangan.com/",
+    "allowed_domains": [
+      "globalchangan.com"
+    ],
+    "aliases": [
+      "长安",
+      "长安汽车",
+      "changan",
+      "globalchangan"
+    ],
+    "subbrands": [
+      "阿维塔",
+      "深蓝",
+      "启源",
+      "凯程",
+      "UNI"
+    ],
+    "regions": {
+      "cn": {
+        "homepage": "https://www.globalchangan.com/",
+        "allowed_domains": [
+          "globalchangan.com"
+        ]
+      }
+    }
+  },
+  {
+    "name": "阿维塔",
+    "name_en": "AVATR",
+    "slug": "avatr",
+    "homepage": "https://www.avatr.com/",
+    "allowed_domains": [
+      "avatr.com"
+    ],
+    "aliases": [
+      "阿维塔",
+      "avatr"
+    ],
+    "parent_slug": "changan",
+    "regions": {
+      "cn": {
+        "homepage": "https://www.avatr.com/",
+        "allowed_domains": [
+          "avatr.com"
+        ]
+      },
+      "global": {
+        "homepage": "https://www.avatr.com/",
+        "allowed_domains": [
+          "avatr.com"
+        ]
+      }
+    }
+  }
+]

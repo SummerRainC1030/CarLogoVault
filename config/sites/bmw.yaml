@@ -1,0 +1,20 @@
+slug: bmw
+name: 宝马
+name_en: BMW
+homepage: https://www.bmw.com.cn
+allowed_domains:
+- bmw.com.cn
+- bmwgroup.com
+- bmw.com
+crawl_delay: 2.0
+max_pages: 4
+seed_urls:
+- url: https://www.bmw.com.cn
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 宝马
+- bmw
+exclude_patterns:
+- avatar
+- placeholder

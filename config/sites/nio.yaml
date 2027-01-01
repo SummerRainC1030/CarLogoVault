@@ -1,0 +1,35 @@
+slug: nio
+name: 蔚来
+name_en: NIO
+homepage: https://www.nio.cn
+allowed_domains:
+  - nio.com
+  - nio.cn
+  - cdn-public.nio.com
+crawl_delay: 2.0
+max_pages: 5
+seed_urls:
+  - url: https://www.nio.cn/about/2025
+    kind: brand_assets
+    priority: 30
+  - url: https://www.nio.cn
+    kind: official_page
+    priority: 10
+brand_keywords:
+  - nio
+  - 蔚来
+exclude_patterns:
+  - social_instagram
+  - avatar
+  - placeholder
+  - es8
+  - es6
+  - et5
+  - et7
+  - et9
+  - ec6
+  - nio-power
+  - nio-service
+  - nio-app
+  - nio-house
+  - vehicleslider

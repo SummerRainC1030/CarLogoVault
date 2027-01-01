@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}概览{% endblock %}
+{% block content %}
+<h1>官方 Logo 资产库</h1>
+<p class="sub">数据库优先 · 合规抓取 · 人工审核后入库 · 全链路可追溯</p>
+
+<div class="cards">
+  <div class="card"><div class="num">{{ stats.assets }}</div><div class="label">已确认资产</div></div>
+  <div class="card"><div class="num">{{ stats.pending_candidates }}</div><div class="label">待审核候选</div></div>
+  <div class="card"><div class="num">{{ stats.enabled_sites }}/{{ stats.sites }}</div><div class="label">启用站点</div></div>
+  <div class="card"><div class="num">{{ stats.versions }}</div><div class="label">历史版本</div></div>
+  <div class="card"><div class="num">{{ stats.audit_entries }}</div><div class="label">合规审计记录</div></div>
+</div>
+
+<h2>试点站点</h2>
+<div class="grid">
+  {% for s in sites %}
+  <div class="item">
+    <div><b>{{ s.name }}</b> <span class="meta">{{ s.slug }}</span></div>
+    <div class="meta">{{ s.homepage }}</div>
+    <div class="chips">
+      <span class="chip">延迟 {{ s.crawl_delay }}s</span>
+      {% for d in s.allowed_domains %}<span class="chip">{{ d }}</span>{% endfor %}
+    </div>
+    <form class="inline" method="post" action="/sites/{{ s.slug }}/crawl">
+      <button type="submit">合规抓取</button>
+      <a href="/review?site={{ s.slug }}">查看候选</a>
+      <a href="/assets?site={{ s.slug }}">已入库</a>
+    </form>
+  </div>
+  {% else %}
+  <div class="empty">尚未加载站点配置</div>
+  {% endfor %}
+</div>
+
+<h2>最近抓取批次</h2>
+<div class="panel">
+<table>
+<thead><tr><th>#</th><th>站点</th><th>状态</th><th>页面</th><th>候选</th><th>新增</th><th>变更</th><th>开始时间</th><th>错误</th></tr></thead>
+<tbody>
+{% for r in runs %}
+<tr>
+  <td>{{ r.id }}</td><td>{{ r.site_slug }}</td>
+  <td><span class="chip {{ 'ok' if r.status=='completed' else 'danger' }}">{{ r.status }}</span></td>
+  <td>{{ r.pages_fetched }}</td><td>{{ r.candidates_found }}</td><td>{{ r.new_candidates }}</td><td>{{ r.changed_assets }}</td>
+  <td class="meta">{{ r.started_at }}</td><td class="meta">{{ r.error or '' }}</td>
+</tr>
+{% else %}<tr><td colspan="9" class="empty">还没有抓取记录</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

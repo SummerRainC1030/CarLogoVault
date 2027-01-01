@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}站点{% endblock %}
+{% block content %}
+<h1>站点配置</h1>
+<p class="sub">每个站点由 config/sites/*.yaml 声明式定义；抓取前强制经过 robots.txt、域名白名单与限速检查。</p>
+{% for s in sites %}
+<div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div><b>{{ s.name }}</b> <span class="meta">{{ s.name_en }} · {{ s.slug }}</span></div>
+    <form method="post" action="/sites/{{ s.slug }}/crawl" class="inline">
+      <input type="number" name="max_pages" placeholder="最大页数" style="width:110px" min="1" max="50">
+      <button type="submit">开始抓取</button>
+    </form>
+  </div>
+  <div class="meta" style="margin-top:8px">主页：<a href="{{ s.homepage }}" target="_blank" rel="noopener">{{ s.homepage }}</a> · 白名单：{{ s.allowed_domains | join(', ') }} · 延迟：{{ s.crawl_delay }}s · 配置：<code>{{ s.config_path }}</code></div>
+  <div class="meta" style="margin-top:6px">种子页：{% for u in s.seed_urls %}<code>{{ u.url }}</code> {% endfor %}</div>
+</div>
+{% else %}<div class="empty">未找到站点配置</div>{% endfor %}
+{% endblock %}

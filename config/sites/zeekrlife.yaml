@@ -1,0 +1,18 @@
+slug: zeekrlife
+name: 极氪
+name_en: Zeekrlife
+homepage: https://www.zeekrlife.com/
+allowed_domains:
+- zeekrlife.com
+crawl_delay: 2.0
+max_pages: 4
+seed_urls:
+- url: https://www.zeekrlife.com/
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 极氪
+- zeekrlife
+exclude_patterns:
+- avatar
+- placeholder

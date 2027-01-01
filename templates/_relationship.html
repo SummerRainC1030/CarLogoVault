@@ -1,0 +1,9 @@
+{% macro relationship_note(relationship) %}
+{% if relationship and relationship.parent_slug %}
+<p class="rel-note">
+  <span class="chip rel">旗下子品牌</span>
+  {{ relationship.note }}
+  · <a href="/?brand={{ relationship.parent_slug }}">查看母品牌 {{ relationship.parent_name or relationship.parent_slug }} →</a>
+</p>
+{% endif %}
+{% endmacro %}

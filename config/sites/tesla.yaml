@@ -1,0 +1,23 @@
+slug: tesla
+name: 特斯拉
+name_en: Tesla
+homepage: https://www.tesla.cn
+allowed_domains:
+  - tesla.cn
+  - tesla.com
+  - digitalassets.tesla.com
+crawl_delay: 10.0
+max_pages: 5
+seed_urls:
+  - url: https://www.tesla.cn/presskit?redirect=no
+    kind: brand_assets
+    priority: 30
+  - url: https://www.tesla.cn
+    kind: official_page
+    priority: 10
+brand_keywords:
+  - tesla
+  - 特斯拉
+exclude_patterns:
+  - avatar
+  - placeholder

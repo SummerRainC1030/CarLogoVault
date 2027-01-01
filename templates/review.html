@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}审核墙{% endblock %}
+{% block content %}
+<h1>候选审核墙</h1>
+<p class="sub">自动抽取与分类仅作建议；只有你点击「通过」才会写入正式资产库。左右双底预览便于判断深浅色变体。</p>
+
+<form class="inline panel" method="get" action="/review">
+  <label>站点 <select name="site"><option value="">全部</option>{% for s in sites %}<option value="{{ s.slug }}" {{ 'selected' if active_site==s.slug }}>{{ s.name }}</option>{% endfor %}</select></label>
+  <label>状态 <select name="status">
+    {% for st in ['pending','approved','rejected','duplicate'] %}<option value="{{ st }}" {{ 'selected' if active_status==st }}>{{ st }}</option>{% endfor %}
+    <option value="" {{ 'selected' if not active_status }}>全部</option>
+  </select></label>
+  <button type="submit">筛选</button>
+</form>
+
+<div class="grid">
+{% for c in candidates %}
+  {% set v = c.suggested_variant or {} %}
+  <div class="item">
+    <div class="preview">
+      <div class="light"><img src="/file/{{ c.local_path }}" alt="logo on light"></div>
+      <div class="dark"><img src="/file/{{ c.local_path }}" alt="logo on dark"></div>
+    </div>
+    <div class="chips">
+      <span class="chip">{{ c.site_slug }}</span>
+      <span class="chip">{{ c.discovered_via }}</span>
+      <span class="chip">{{ c.format }}</span>
+      {% if c.width and c.height %}<span class="chip">{{ c.width }}×{{ c.height }}</span>{% endif %}
+      <span class="chip ok">评分 {{ '%.0f'|format(c.score) }}</span>
+      <span class="chip warn">{{ c.status }}</span>
+      {% if c.reason and c.reason.startswith('CHANGED') %}<span class="chip danger">官方图已变更</span>{% endif %}
+    </div>
+    <div class="meta"><b>来源：</b><a href="{{ c.source_page }}" target="_blank" rel="noopener">{{ c.source_page }}</a></div>
+    <div class="meta"><b>直链：</b><a href="{{ c.image_url }}" target="_blank" rel="noopener">{{ c.image_url }}</a></div>
+    <div class="meta"><b>建议：</b>{{ v.color_scheme or '?' }} / {{ v.language or '?' }} / {{ v.orientation or '?' }} / {{ v.variant_type or '?' }} · 主色 {{ c.dominant_color or '-' }}</div>
+    <div class="meta"><b>线索：</b>{{ c.reason or '-' }}</div>
+    {% if c.status == 'pending' %}
+    <form method="post" action="/review/{{ c.id }}/approve">
+      <div class="form-grid">
+        <label>色系<select name="color_scheme">
+          {% for o in ['','color','monochrome','white','black','unknown'] %}<option value="{{ o }}" {{ 'selected' if (v.color_scheme or '')==o }}>{{ o or '自动' }}</option>{% endfor %}
+        </select></label>
+        <label>语言<select name="language">
+          {% for o in ['','zh','en','neutral','unknown'] %}<option value="{{ o }}" {{ 'selected' if (v.language or '')==o }}>{{ o or '自动' }}</option>{% endfor %}
+        </select></label>
+        <label>版式<select name="orientation">
+          {% for o in ['','horizontal','vertical','square','icon','unknown'] %}<option value="{{ o }}" {{ 'selected' if (v.orientation or '')==o }}>{{ o or '自动' }}</option>{% endfor %}
+        </select></label>
+        <label>类型<select name="variant_type">
+          {% for o in ['','wordmark','lockup','emblem','full','unknown'] %}<option value="{{ o }}" {{ 'selected' if (v.variant_type or '')==o }}>{{ o or '自动' }}</option>{% endfor %}
+        </select></label>
+      </div>
+      <div class="form-grid" style="margin-top:8px">
+        <label>标签（逗号分隔）<input name="tags"></label>
+        <label>备注<input name="notes"></label>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button type="submit">通过并入库</button>
+      </div>
+    </form>
+    <form method="post" action="/review/{{ c.id }}/reject" class="inline" style="margin-top:6px">
+      <input name="reason" placeholder="拒绝原因（可选）">
+      <button class="danger" type="submit">拒绝</button>
+    </form>
+    {% endif %}
+  </div>
+{% else %}
+  <div class="empty">当前筛选下没有候选。先在「站点」页触发一次合规抓取。</div>
+{% endfor %}
+</div>
+{% endblock %}

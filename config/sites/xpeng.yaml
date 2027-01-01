@@ -1,0 +1,23 @@
+slug: xpeng
+name: 小鹏汽车
+name_en: XPeng
+industry: automotive
+region: cn
+homepage: https://www.xiaopeng.com
+allowed_domains:
+- xiaopeng.com
+- xpeng.com
+- xiaopeng.cn
+crawl_delay: 2.0
+max_pages: 4
+seed_urls:
+- url: https://www.xiaopeng.com
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 小鹏汽车
+- xpeng
+- 小鹏
+exclude_patterns:
+- avatar
+- placeholder

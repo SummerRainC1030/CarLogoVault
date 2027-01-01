@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}资产库{% endblock %}
+{% block content %}
+<h1>已确认资产</h1>
+<p class="sub">仅包含人工审核通过的官方 logo；每条记录保留来源页、直链、SHA256 与版本历史。</p>
+
+<form class="inline panel" method="get" action="/assets">
+  <input name="q" placeholder="搜索品牌 / 备注 / 来源" value="{{ filters.q or '' }}">
+  <select name="site"><option value="">全部站点</option>{% for s in sites %}<option value="{{ s.slug }}" {{ 'selected' if filters.site==s.slug }}>{{ s.name }}</option>{% endfor %}</select>
+  <select name="format"><option value="">全部格式</option>{% for o in ['svg','png','webp','jpg','ico','gif'] %}<option value="{{ o }}" {{ 'selected' if filters.format==o }}>{{ o }}</option>{% endfor %}</select>
+  <select name="color_scheme"><option value="">全部色系</option>{% for o in ['color','monochrome','white','black','unknown'] %}<option value="{{ o }}" {{ 'selected' if filters.color_scheme==o }}>{{ o }}</option>{% endfor %}</select>
+  <select name="language"><option value="">全部语言</option>{% for o in ['zh','en','neutral','unknown'] %}<option value="{{ o }}" {{ 'selected' if filters.language==o }}>{{ o }}</option>{% endfor %}</select>
+  <select name="orientation"><option value="">全部版式</option>{% for o in ['horizontal','vertical','square','icon','unknown'] %}<option value="{{ o }}" {{ 'selected' if filters.orientation==o }}>{{ o }}</option>{% endfor %}</select>
+  <button type="submit">筛选</button>
+  <a href="/assets">重置</a>
+</form>
+
+<div class="grid">
+{% for a in assets %}
+  <div class="item">
+    <a href="/assets/{{ a.id }}" class="preview">
+      <div class="light"><img src="/file/{{ a.local_path }}" alt="{{ a.brand }}"></div>
+      <div class="dark"><img src="/file/{{ a.local_path }}" alt="{{ a.brand }}"></div>
+    </a>
+    <div><b>{{ a.brand }}</b> <span class="chip">v{{ a.current_version }}</span></div>
+    <div class="chips">
+      <span class="chip">{{ a.site_slug }}</span><span class="chip">{{ a.format }}</span>
+      {% if a.width and a.height %}<span class="chip">{{ a.width }}×{{ a.height }}</span>{% endif %}
+      {% if a.color_scheme %}<span class="chip ok">{{ a.color_scheme }}</span>{% endif %}
+      {% if a.language %}<span class="chip">{{ a.language }}</span>{% endif %}
+      {% if a.orientation %}<span class="chip">{{ a.orientation }}</span>{% endif %}
+    </div>
+    <div class="meta"><b>SHA256：</b><code>{{ a.sha256[:16] }}…</code> · {{ a.byte_size }} B</div>
+    <div class="meta"><b>来源：</b><a href="{{ a.source_page }}" target="_blank" rel="noopener">页面</a> · <a href="{{ a.source_url }}" target="_blank" rel="noopener">直链</a></div>
+    <a href="/assets/{{ a.id }}">详情与版本 →</a>
+  </div>
+{% else %}
+  <div class="empty">暂无已确认资产。请到审核墙通过候选。</div>
+{% endfor %}
+</div>
+{% endblock %}

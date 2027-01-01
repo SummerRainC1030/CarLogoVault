@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "_preview.html" import logo_preview %}
+{% from "_relationship.html" import relationship_note %}
+{% block title %}{{ brand.name }} · 品牌 Logo{% endblock %}
+{% block content %}
+<p class="sub"><a href="/">← 返回品牌检索库</a></p>
+{{ relationship_note(relationship) }}
+<div class="brand-header">
+  <div>
+    <h1>{{ brand.name }} <span class="brand-en">{{ brand.name_en }}</span></h1>
+    <p class="sub">官网 <a href="{{ brand.homepage }}" target="_blank" rel="noopener">{{ brand.homepage }}</a>
+      · 白名单 {{ brand.allowed_domains | join(', ') }}</p>
+  </div>
+  <div class="actions">
+    <form method="post" action="/sites/{{ brand.slug }}/crawl">
+      <button type="submit" class="secondary">重新抓取</button>
+    </form>
+  </div>
+</div>
+
+<h2>已入库品牌 Logo（{{ brand.assets|length }}）</h2>
+<div class="grid">
+{% for a in brand.assets %}
+  <div class="item">
+    {{ logo_preview(a, brand.name, link='/assets/' ~ a.id) }}
+    <div class="chips">
+      <span class="chip">{{ a.format }}</span>
+      {% if a.width and a.height %}<span class="chip">{{ a.width }}×{{ a.height }}</span>{% endif %}
+      {% if a.color_scheme %}<span class="chip ok">{{ a.color_scheme }}</span>{% endif %}
+      {% if a.variant_type %}<span class="chip">{{ a.variant_type }}</span>{% endif %}
+      {% if a.auto_approved %}<span class="chip warn">自动入库</span>{% endif %}
+    </div>
+    <div class="meta"><b>来源：</b><a href="{{ a.source_url }}" target="_blank" rel="noopener">官方直链</a> · <code>{{ a.sha256[:12] }}…</code></div>
+    <div class="actions">
+      <a href="/assets/{{ a.id }}">详情与改标签 →</a>
+      <form method="post" action="/assets/{{ a.id }}/withdraw">
+        <button type="submit" class="secondary danger-outline">撤回</button>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <div class="empty">该品牌暂无已入库 Logo，可点「重新抓取」。</div>
+{% endfor %}
+</div>
+{% endblock %}

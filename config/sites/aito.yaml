@@ -1,0 +1,19 @@
+slug: aito
+name: 问界
+name_en: AITO
+homepage: https://www.aitoauto.com
+allowed_domains:
+- aitoauto.com
+- seres.cn
+crawl_delay: 2.0
+max_pages: 4
+seed_urls:
+- url: https://www.aitoauto.com
+  kind: official_page
+  priority: 10
+brand_keywords:
+- 问界
+- aito
+exclude_patterns:
+- avatar
+- placeholder

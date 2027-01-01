@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_preview.html" import logo_preview %}
+{% from "_relationship.html" import relationship_note %}
+{% block title %}{{ asset.brand }} · 资产详情{% endblock %}
+{% block content %}
+<h1>{{ asset.brand }} <span class="chip">v{{ asset.current_version }}</span></h1>
+{{ relationship_note(relationship) }}
+<p class="sub">资产 #{{ asset.id }} · {{ asset.site_slug }} · 首次发现 {{ asset.first_seen_at }} · 最近确认 {{ asset.last_seen_at }}</p>
+
+<div class="panel">
+  {{ logo_preview(asset, asset.brand, height=220) }}
+</div>
+
+<div class="panel">
+<h2>元数据与来源追溯</h2>
+<table>
+<tr><th>字段</th><th>值</th></tr>
+<tr><td>来源页</td><td><a href="{{ asset.source_page }}" target="_blank" rel="noopener">{{ asset.source_page }}</a></td></tr>
+<tr><td>官方图片直链</td><td><a href="{{ asset.source_url }}" target="_blank" rel="noopener">{{ asset.source_url }}</a></td></tr>
+<tr><td>本地路径</td><td><code>data/{{ asset.local_path }}</code></td></tr>
+<tr><td>SHA256</td><td><code>{{ asset.sha256 }}</code></td></tr>
+<tr><td>格式 / 尺寸 / 大小</td><td>{{ asset.format }} · {{ asset.width or '?' }}×{{ asset.height or '?' }} · {{ asset.byte_size }} B</td></tr>
+<tr><td>主色 / 色系</td><td>{{ asset.dominant_color or '-' }} / {{ asset.color_scheme or '-' }}</td></tr>
+<tr><td>语言 / 版式 / 类型</td><td>{{ asset.language or '-' }} / {{ asset.orientation or '-' }} / {{ asset.variant_type or '-' }}</td></tr>
+<tr><td>标签 / 备注</td><td>{{ asset.tags or '-' }} · {{ asset.notes or '-' }}</td></tr>
+</table>
+</div>
+
+<div class="panel">
+<h2>人工修订标签</h2>
+<form method="post" action="/assets/{{ asset.id }}">
+  <div class="form-grid">
+    <label>色系<select name="color_scheme">{% for o in ['','color','monochrome','white','black','unknown'] %}<option value="{{ o }}" {{ 'selected' if (asset.color_scheme or '')==o }}>{{ o or '未设置' }}</option>{% endfor %}</select></label>
+    <label>语言<select name="language">{% for o in ['','zh','en','neutral','unknown'] %}<option value="{{ o }}" {{ 'selected' if (asset.language or '')==o }}>{{ o or '未设置' }}</option>{% endfor %}</select></label>
+    <label>版式<select name="orientation">{% for o in ['','horizontal','vertical','square','icon','unknown'] %}<option value="{{ o }}" {{ 'selected' if (asset.orientation or '')==o }}>{{ o or '未设置' }}</option>{% endfor %}</select></label>
+    <label>类型<select name="variant_type">{% for o in ['','wordmark','lockup','emblem','full','unknown'] %}<option value="{{ o }}" {{ 'selected' if (asset.variant_type or '')==o }}>{{ o or '未设置' }}</option>{% endfor %}</select></label>
+    <label>标签（逗号分隔）<input name="tags" value="{{ asset.tags or '' }}"></label>
+    <label>备注<input name="notes" value="{{ asset.notes or '' }}"></label>
+  </div>
+  <div style="margin-top:10px"><button type="submit">保存</button></div>
+</form>
+</div>
+
+<div class="panel">
+<h2>版本历史</h2>
+<table>
+<tr><th>版本</th><th>SHA256</th><th>记录时间</th><th>官方直链</th></tr>
+{% for v in asset.versions %}
+<tr><td>v{{ v.version }}</td><td><code>{{ v.sha256[:16] }}…</code></td><td class="meta">{{ v.recorded_at }}</td><td class="meta">{{ v.source_url }}</td></tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}
